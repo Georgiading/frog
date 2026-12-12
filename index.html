@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>台北植物園｜兩棲類野外調查紀錄表</title>
+<style>
+  :root {
+    --bg: #dfeadf;
+    --card: #ffffff;
+    --primary: #2d5a43;
+    --primary-light: #e6f0eb;
+    --accent: #3b5998;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #d1d5db;
+    --danger: #dc2626;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 88px;
+    line-height: 1.45;
+  }
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 13px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  header .sub {
+    font-size: 0.74rem;
+    opacity: 0.88;
+  }
+  .badge-count {
+    background: rgba(255,255,255,0.2);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 12px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+    border: 1px solid #e5e7eb;
+  }
+  .card-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 0 0 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+  label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .req-mark {
+    color: var(--danger);
+    font-weight: 700;
+  }
+  input[type="text"], input[type="date"], input[type="time"], input[type="number"], select {
+    width: 100%;
+    padding: 9px 10px;
+    font-size: 0.95rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--text);
+  }
+  select {
+    appearance: auto;
+    -webkit-appearance: menulist;
+  }
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(45, 90, 67, 0.15);
+  }
+  input:disabled {
+    background: #f3f4f6;
+    color: #9ca3af;
+  }
+  .chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .chip {
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #f9fafb;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text);
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.12s;
+  }
+  .chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    font-weight: 600;
+  }
+  .chip.zone-w.active { background: #1d4ed8; border-color: #1d4ed8; }
+  .chip.zone-r.active { background: #2d5a43; border-color: #2d5a43; }
+
+  .qty-input-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .qty-input-row input {
+    flex: 1;
+    min-width: 0;
+  }
+  .many-btn {
+    padding: 9px 11px;
+    border-radius: 8px;
+    border: 1px solid #c4b5fd;
+    background: #f5f3ff;
+    color: #5b21b6;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all 0.12s;
+  }
+  .many-btn.active {
+    background: #7c3aed;
+    border-color: #7c3aed;
+    color: #fff;
+  }
+
+  .time-row {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .btn-now-mini {
+    padding: 8px 7px;
+    font-size: 0.74rem;
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid #bfd6c9;
+    border-radius: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .btn-primary {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+    box-shadow: 0 2px 4px rgba(45,90,67,0.22);
+  }
+  .btn-primary:active { transform: scale(0.99); opacity: 0.92; }
+
+  /* Card-style record list at bottom */
+  .rec-card {
+    background: #eef4ee;
+    border: 1px solid #c8dcc8;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .rec-card.sympatric-only {
+    background: #f5f3ff;
+    border-color: #ddd6fe;
+  }
+  .rec-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    flex: 1;
+  }
+  .stage-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #38a148;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .stage-circle.empty {
+    background: #9ca3af;
+    font-size: 0.75rem;
+  }
+  .stage-circle.sym {
+    background: #7c3aed;
+    font-size: 0.78rem;
+  }
+  .rec-info {
+    min-width: 0;
+    flex: 1;
+  }
+  .rec-species-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #111827;
+  }
+  .zone-pill {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: #dbeafe;
+    color: #1e40af;
+  }
+  .zone-pill.r {
+    background: #dcfce7;
+    color: #166534;
+  }
+  .rec-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 5px;
+    align-items: center;
+  }
+  .pill-method {
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #88c498;
+    color: #0f2916;
+  }
+  .pill-behavior {
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #425699;
+    color: #ffffff;
+  }
+  .pill-sym {
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #ede9fe;
+    color: #5b21b6;
+  }
+  .rec-meta-text {
+    font-size: 0.75rem;
+    color: #4b5563;
+    margin-top: 4px;
+    word-break: break-all;
+  }
+
+  .qty-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .qty-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid #b6cbb6;
+    background: #ffffff;
+    color: #1f2937;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .qty-btn:active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .qty-num {
+    min-width: 28px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #111827;
+  }
+  .qty-badge-many {
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: #ede9fe;
+    border: 1px solid #c4b5fd;
+    color: #5b21b6;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+  .btn-del-mini {
+    background: none;
+    border: none;
+    color: #9ca3af;
+    font-size: 0.85rem;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .btn-del-mini:hover { color: var(--danger); }
+
+  .bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 1px solid #e5e7eb;
+    padding: 10px 12px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    z-index: 20;
+  }
+  .bottom-bar button {
+    flex: 1;
+    max-width: 190px;
+    padding: 10px 8px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid var(--primary);
+  }
+  .btn-export { background: var(--primary); color: #fff; }
+  .btn-copy { background: #fff; color: var(--primary); }
+  .btn-clear { background: #fff; color: var(--danger); border-color: #fca5a5 !important; max-width: 90px !important; }
+
+  .toast {
+    position: fixed;
+    top: 64px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(17, 24, 39, 0.9);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>🐸 台北植物園兩棲調查</h1>
+  </div>
+  <div class="badge-count" id="totalBadge">已錄 0 筆</div>
+</header>
+
+<div id="toast" class="toast">已儲存</div>
+
+<div class="container">
+
+  <!-- 1. 調查場次與環境 -->
+  <div class="card">
+    <div class="card-title"><span>1. 調查場次與環境</span><span style="font-size:0.74rem; font-weight:500; color:var(--muted);">調查時間最短10分鐘、最長15分鐘</span></div>
+    <div style="margin-bottom:8px;">
+      <label>調查日期</label>
+      <input type="date" id="surveyDate" onchange="saveEnv()">
+    </div>
+    <div style="margin-bottom:8px;">
+      <label>記錄人 <span class="req-mark">*</span></label>
+      <div class="chip-group" id="recorderGroup" style="margin-bottom:0;">
+        <div class="chip" data-val="煦翌">煦翌</div>
+        <div class="chip" data-val="懷文">懷文</div>
+        <div class="chip" data-val="柏維">柏維</div>
+        <div class="chip" data-val="小丁">小丁</div>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-bottom:8px;">
+      <div>
+        <label>開始記錄時間</label>
+        <div class="time-row">
+          <input type="time" id="surveyTime" onchange="saveEnv()">
+          <button type="button" class="btn-now-mini" onclick="setStartNow()">現在</button>
+        </div>
+      </div>
+      <div>
+        <label>結束記錄時間</label>
+        <div class="time-row">
+          <input type="time" id="endTime" onchange="saveEnv()">
+          <button type="button" class="btn-now-mini" onclick="setEndNow()">現在</button>
+        </div>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div>
+        <label>天氣</label>
+        <select id="weather" onchange="saveEnv()">
+          <option value="晴">晴</option>
+          <option value="多雲">多雲</option>
+          <option value="陰">陰</option>
+          <option value="毛毛雨">毛毛雨</option>
+          <option value="小雨">小雨</option>
+          <option value="大雨">大雨</option>
+          <option value="雨後">雨後</option>
+        </select>
+      </div>
+      <div>
+        <label>氣溫 (°C)</label>
+        <input type="number" id="temp" step="0.1" onchange="saveEnv()">
+      </div>
+      <div>
+        <label>相對濕度 (%)</label>
+        <input type="number" id="humidity" step="1" onchange="saveEnv()">
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 樣區選擇 -->
+  <div class="card">
+    <div class="card-title"><span>2. 選擇樣區</span></div>
+    <label>水域樣區 (W1–W6)</label>
+    <div class="chip-group" id="zoneWGroup">
+      <div class="chip zone-w" data-val="W1">W1</div>
+      <div class="chip zone-w" data-val="W2">W2</div>
+      <div class="chip zone-w" data-val="W3">W3</div>
+      <div class="chip zone-w" data-val="W4">W4</div>
+      <div class="chip zone-w" data-val="W5">W5</div>
+      <div class="chip zone-w" data-val="W6">W6</div>
+    </div>
+    <label>陸域／步道樣區 (R1–R6)</label>
+    <div class="chip-group" id="zoneRGroup">
+      <div class="chip zone-r" data-val="R1">R1</div>
+      <div class="chip zone-r" data-val="R2">R2</div>
+      <div class="chip zone-r" data-val="R3">R3</div>
+      <div class="chip zone-r" data-val="R4">R4</div>
+      <div class="chip zone-r" data-val="R5">R5</div>
+      <div class="chip zone-r" data-val="R6">R6</div>
+    </div>
+  </div>
+
+  <!-- 3. 蛙類記錄 -->
+  <div class="card">
+    <div class="card-title"><span>3. 蛙類記錄</span></div>
+
+    <div class="chip-group" id="speciesGroup">
+      <div class="chip" data-val="面天樹蛙">面天樹蛙</div>
+      <div class="chip" data-val="黑眶蟾蜍">黑眶蟾蜍</div>
+      <div class="chip" data-val="澤蛙">澤蛙</div>
+      <div class="chip" data-val="拉都希氏赤蛙">拉都希氏赤蛙</div>
+      <div class="chip" data-val="貢德氏赤蛙">貢德氏赤蛙</div>
+      <div class="chip" data-val="腹斑蛙">腹斑蛙</div>
+      <div class="chip" data-val="小雨蛙">小雨蛙</div>
+      <div class="chip" data-val="斑腿樹蛙(外來)">斑腿樹蛙(外來)</div>
+    </div>
+    <div style="margin-top:6px; margin-bottom:10px;">
+      <input type="text" id="speciesInput" placeholder="點選或輸入蛙種名稱（若僅記錄共域物種可留白）">
+    </div>
+
+    <div class="grid-2" style="margin-bottom:10px;">
+      <div>
+        <label>數量</label>
+        <div class="qty-input-row">
+          <input type="number" id="initCount" value="1" min="1">
+          <button type="button" class="many-btn" id="qtyManyBtn">10+</button>
+        </div>
+      </div>
+      <div>
+        <label>記錄方式</label>
+        <div class="chip-group" id="methodGroup" style="margin-bottom:0;">
+          <div class="chip active" data-val="目視">目視</div>
+          <div class="chip" data-val="鳴叫">鳴叫</div>
+        </div>
+      </div>
+    </div>
+
+    <label>型態</label>
+    <div class="chip-group" id="stageGroup" style="margin-bottom:10px;">
+      <div class="chip" data-val="公">公</div>
+      <div class="chip" data-val="母">母</div>
+      <div class="chip" data-val="幼體">幼體</div>
+      <div class="chip" data-val="蝌蚪">蝌蚪</div>
+      <div class="chip" data-val="卵泡">卵泡</div>
+    </div>
+
+    <label>行為狀態</label>
+    <div class="chip-group" id="behaviorGroup">
+      <div class="chip" data-val="休息">休息</div>
+      <div class="chip" data-val="移動">移動</div>
+      <div class="chip" data-val="聚集">聚集</div>
+      <div class="chip" data-val="打架">打架</div>
+      <div class="chip" data-val="抱接">抱接</div>
+      <div class="chip" data-val="鳴叫">鳴叫</div>
+      <div class="chip" data-val="產卵">產卵</div>
+      <div class="chip" data-val="攝食">攝食</div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <input type="text" id="behaviorInput" placeholder="手動輸入其他行為（選填）">
+    </div>
+
+    <div style="margin-bottom:10px;">
+      <label>共域物種（非蛙類生物，可單獨填寫）</label>
+      <input type="text" id="sympatric" placeholder="例如：魚類、蜥蜴、蛇、水蠆">
+    </div>
+
+    <div style="margin-bottom:10px;">
+      <label>備註（選填）</label>
+      <input type="text" id="notes">
+    </div>
+
+    <button type="button" class="btn-primary" onclick="addRecord()">＋ 新增紀錄</button>
+  </div>
+
+  <!-- 4. 已生成紀錄清單 -->
+  <div class="card" style="background: transparent; border: none; box-shadow: none; padding: 0;">
+    <div style="display:flex; justify-content:space-between; align-items:center; padding: 0 4px 2px 4px;">
+      <span style="font-size:0.95rem; font-weight:700; color:var(--primary);">已生成紀錄</span>
+      <span style="font-size:0.78rem; color:var(--muted);" id="summaryText">尚無資料</span>
+    </div>
+    <div style="font-size:0.75rem; color:var(--muted); padding: 0 4px 8px 4px;">可直接加減數量</div>
+    <div id="recordList">
+      <div class="card" style="text-align:center; color:var(--muted); padding:18px; font-size:0.88rem;">
+        尚未新增任何紀錄，填寫上方欄位後按「＋ 新增紀錄」即可在下方看到並直接調整數量。
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="bottom-bar">
+  <button type="button" class="btn-export" onclick="exportCSV()">📥 匯出 Excel (CSV)</button>
+  <button type="button" class="btn-copy" onclick="copyTSV()">📋 複製貼上表格</button>
+  <button type="button" class="btn-clear" onclick="clearAll()">清空</button>
+</div>
+
+<script>
+  const STORAGE_KEY = 'tpbg_frog_survey_v20';
+  const ENV_KEY = 'tpbg_frog_env_v20';
+  let records = [];
+  let selectedRecorder = '';
+  let selectedZone = '';
+  let selectedMethod = '目視';
+  let selectedStage = '';
+  let qtyIsMany = false;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 1600);
+  }
+
+  function getNowStrings() {
+    const now = new Date();
+    const yyyy = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const dd = String(now.getDate()).padStart(2, '0');
+    const hh = String(now.getHours()).padStart(2, '0');
+    const min = String(now.getMinutes()).padStart(2, '0');
+    return { date: `${yyyy}-${mm}-${dd}`, time: `${hh}:${min}` };
+  }
+
+  function setStartNow() {
+    const n = getNowStrings();
+    document.getElementById('surveyDate').value = n.date;
+    document.getElementById('surveyTime').value = n.time;
+    saveEnv();
+    showToast('已更新開始時間');
+  }
+
+  function setEndNow() {
+    const n = getNowStrings();
+    document.getElementById('endTime').value = n.time;
+    saveEnv();
+    showToast('已更新結束時間');
+  }
+
+  function bindControls() {
+    // Recorder single select (toggleable)
+    document.querySelectorAll('#recorderGroup .chip').forEach(chip => {
+      chip.addEventListener('click', function() {
+        const wasActive = this.classList.contains('active');
+        document.querySelectorAll('#recorderGroup .chip').forEach(c => c.classList.remove('active'));
+        if (wasActive) {
+          selectedRecorder = '';
+        } else {
+          this.classList.add('active');
+          selectedRecorder = this.dataset.val;
+        }
+        saveEnv();
+      });
+    });
+
+    // Zone single select
+    document.querySelectorAll('#zoneWGroup .chip, #zoneRGroup .chip').forEach(chip => {
+      chip.addEventListener('click', function() {
+        document.querySelectorAll('#zoneWGroup .chip, #zoneRGroup .chip').forEach(c => c.classList.remove('active'));
+        this.classList.add('active');
+        selectedZone = this.dataset.val;
+      });
+    });
+
+    // Species single select + manual input sync
+    const spChips = document.querySelectorAll('#speciesGroup .chip');
+    const spInput = document.getElementById('speciesInput');
+    spChips.forEach(chip => {
+      chip.addEventListener('click', function() {
+        const wasActive = this.classList.contains('active');
+        spChips.forEach(c => c.classList.remove('active'));
+        if (wasActive) {
+          spInput.value = '';
+        } else {
+          this.classList.add('active');
+          spInput.value = this.dataset.val;
+        }
+      });
+    });
+    spInput.addEventListener('input', function() {
+      const typed = this.value.trim();
+      spChips.forEach(c => {
+        if (c.dataset.val === typed) c.classList.add('active');
+        else c.classList.remove('active');
+      });
+    });
+
+    // Quantity 10+ toggle button
+    const qtyManyBtn = document.getElementById('qtyManyBtn');
+    const initCountInput = document.getElementById('initCount');
+    qtyManyBtn.addEventListener('click', function() {
+      qtyIsMany = !qtyIsMany;
+      this.classList.toggle('active', qtyIsMany);
+      initCountInput.disabled = qtyIsMany;
+    });
+
+    // Method single select
+    document.querySelectorAll('#methodGroup .chip').forEach(chip => {
+      chip.addEventListener('click', function() {
+        document.querySelectorAll('#methodGroup .chip').forEach(c => c.classList.remove('active'));
+        this.classList.add('active');
+        selectedMethod = this.dataset.val;
+      });
+    });
+
+    // Stage single select (toggleable)
+    document.querySelectorAll('#stageGroup .chip').forEach(chip => {
+      chip.addEventListener('click', function() {
+        const wasActive = this.classList.contains('active');
+        document.querySelectorAll('#stageGroup .chip').forEach(c => c.classList.remove('active'));
+        if (wasActive) {
+          selectedStage = '';
+        } else {
+          this.classList.add('active');
+          selectedStage = this.dataset.val;
+        }
+      });
+    });
+
+    // Behavior multi select
+    document.querySelectorAll('#behaviorGroup .chip').forEach(chip => {
+      chip.addEventListener('click', function() {
+        this.classList.toggle('active');
+      });
+    });
+  }
+
+  function saveEnv() {
+    const env = {
+      date: document.getElementById('surveyDate').value,
+      recorder: selectedRecorder,
+      time: document.getElementById('surveyTime').value,
+      endTime: document.getElementById('endTime').value,
+      weather: document.getElementById('weather').value,
+      temp: document.getElementById('temp').value,
+      humidity: document.getElementById('humidity').value
+    };
+    try { localStorage.setItem(ENV_KEY, JSON.stringify(env)); } catch (e) {}
+  }
+
+  function addRecord() {
+    if (!selectedRecorder) {
+      alert('請先在「1. 調查場次與環境」點選「記錄人」（煦翌、懷文、柏維、小丁）！');
+      return;
+    }
+
+    const species = document.getElementById('speciesInput').value.trim();
+    const sympatricRaw = document.getElementById('sympatric').value.trim();
+
+    if (!selectedZone) {
+      alert('請先在「2. 選擇樣區」點選樣區編號（W1–W6 或 R1–R6）！');
+      return;
+    }
+    if (!species && !sympatricRaw) {
+      alert('請至少填寫「蛙種名稱」或「共域物種（非蛙類生物）」其中一項！');
+      return;
+    }
+
+    const behaviors = Array.from(document.querySelectorAll('#behaviorGroup .chip.active')).map(c => c.dataset.val);
+    const manualBh = document.getElementById('behaviorInput').value.trim();
+    if (manualBh) behaviors.push(manualBh);
+
+    const initCount = Math.max(1, parseInt(document.getElementById('initCount').value || '1', 10));
+    const finalCount = qtyIsMany ? '10+' : initCount;
+
+    const rec = {
+      id: Date.now(),
+      date: document.getElementById('surveyDate').value,
+      recorder: selectedRecorder,
+      startTime: document.getElementById('surveyTime').value,
+      endTime: document.getElementById('endTime').value,
+      weather: document.getElementById('weather').value,
+      temp: document.getElementById('temp').value,
+      humidity: document.getElementById('humidity').value,
+      zone: selectedZone,
+      species: species,
+      count: finalCount,
+      method: selectedMethod,
+      stage: selectedStage,
+      behavior: behaviors.join('、'),
+      sympatric: sympatricRaw,
+      notes: document.getElementById('notes').value.trim()
+    };
+
+    records.push(rec);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); } catch (e) {}
+    saveEnv();
+    renderRecords();
+
+    // Reset species & quick inputs while keeping recorder, zone & method
+    document.querySelectorAll('#speciesGroup .chip').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('#stageGroup .chip').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('#behaviorGroup .chip').forEach(c => c.classList.remove('active'));
+    selectedStage = '';
+    qtyIsMany = false;
+    document.getElementById('qtyManyBtn').classList.remove('active');
+    const initCountInput = document.getElementById('initCount');
+    initCountInput.disabled = false;
+    initCountInput.value = '1';
+    document.getElementById('speciesInput').value = '';
+    document.getElementById('behaviorInput').value = '';
+    document.getElementById('sympatric').value = '';
+    document.getElementById('notes').value = '';
+
+    const labelText = species ? species : `共域：${sympatricRaw}`;
+    showToast(`已新增：${rec.zone} ${labelText}`);
+  }
+
+  function changeQty(id, delta) {
+    const target = records.find(r => r.id === id);
+    if (!target) return;
+    if (target.count === '10+') return;
+    const nextVal = (Number(target.count) || 1) + delta;
+    target.count = nextVal < 1 ? 1 : nextVal;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); } catch (e) {}
+    renderRecords();
+  }
+
+  function deleteRecord(id) {
+    if (!confirm('確定刪除此筆紀錄？')) return;
+    records = records.filter(r => r.id !== id);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); } catch (e) {}
+    renderRecords();
+    showToast('已刪除');
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderRecords() {
+    const listEl = document.getElementById('recordList');
+    const badgeEl = document.getElementById('totalBadge');
+    const sumEl = document.getElementById('summaryText');
+
+    const frogRecords = records.filter(r => Boolean(r.species));
+    const numericFrogQty = frogRecords.reduce((acc, r) => acc + (typeof r.count === 'number' ? r.count : 0), 0);
+    const hasManyFrogs = frogRecords.some(r => r.count === '10+');
+    const uniqueFrogSpecies = new Set(frogRecords.map(r => r.species)).size;
+    const symOnlyCount = records.length - frogRecords.length;
+
+    badgeEl.textContent = `已錄 ${records.length} 筆`;
+    if (records.length === 0) {
+      sumEl.textContent = '尚無資料';
+    } else {
+      const parts = [];
+      if (frogRecords.length > 0) {
+        const qtyStr = hasManyFrogs ? `${numericFrogQty}+ 隻` : `${numericFrogQty} 隻`;
+        parts.push(`蛙類 ${uniqueFrogSpecies} 種 / ${qtyStr}`);
+      }
+      if (symOnlyCount > 0) parts.push(`單純共域 ${symOnlyCount} 筆`);
+      sumEl.textContent = parts.join(' ｜ ');
+    }
+
+    if (records.length === 0) {
+      listEl.innerHTML = `<div class="card" style="text-align:center; color:var(--muted); padding:18px; font-size:0.88rem;">尚未新增任何紀錄，填寫上方欄位後按「＋ 新增紀錄」即可在下方看到並直接調整數量。</div>`;
+      return;
+    }
+
+    listEl.innerHTML = records.map(r => {
+      const isW = r.zone.startsWith('W');
+      const isSymOnly = !r.species;
+
+      let leftCircle = '';
+      if (isSymOnly) {
+        leftCircle = `<div class="stage-circle sym">共域</div>`;
+      } else if (r.stage) {
+        leftCircle = `<div class="stage-circle">${escapeHtml(r.stage)}</div>`;
+      } else {
+        leftCircle = `<div class="stage-circle empty">—</div>`;
+      }
+
+      const mainTitle = isSymOnly
+        ? `共域：${escapeHtml(r.sympatric)}`
+        : escapeHtml(r.species);
+
+      const bhTags = r.behavior
+        ? r.behavior.split('、').filter(Boolean).map(b => `<span class="pill-behavior">${escapeHtml(b)}</span>`).join('')
+        : '';
+
+      const symBadge = (!isSymOnly && r.sympatric)
+        ? `<span class="pill-sym">共域：${escapeHtml(r.sympatric)}</span>`
+        : '';
+
+      const extraParts = [
+        r.recorder ? `記錄人：${r.recorder}` : '',
+        r.notes ? `備註：${r.notes}` : ''
+      ].filter(Boolean).join(' ｜ ');
+
+      const isManyDisplay = r.count === '10+';
+
+      const qtyControlsHtml = isManyDisplay
+        ? `
+          <div class="qty-box">
+            <span class="qty-badge-many">10+</span>
+            <button type="button" class="btn-del-mini" onclick="deleteRecord(${r.id})" title="刪除">✕</button>
+          </div>
+        `
+        : `
+          <div class="qty-box">
+            <button type="button" class="qty-btn" onclick="changeQty(${r.id}, -1)">−</button>
+            <span class="qty-num">${escapeHtml(r.count)}</span>
+            <button type="button" class="qty-btn" onclick="changeQty(${r.id}, 1)">＋</button>
+            <button type="button" class="btn-del-mini" onclick="deleteRecord(${r.id})" title="刪除">✕</button>
+          </div>
+        `;
+
+      return `
+        <div class="rec-card ${isSymOnly ? 'sympatric-only' : ''}">
+          <div class="rec-left">
+            ${leftCircle}
+            <div class="rec-info">
+              <div class="rec-species-line">
+                <span class="zone-pill ${isW ? '' : 'r'}">${escapeHtml(r.zone)}</span>
+                <span>${mainTitle}</span>
+              </div>
+              <div class="rec-badges">
+                <span class="pill-method">${escapeHtml(r.method || '目視')}</span>
+                ${bhTags}
+                ${symBadge}
+              </div>
+              ${extraParts ? `<div class="rec-meta-text">${escapeHtml(extraParts)}</div>` : ''}
+            </div>
+          </div>
+          ${qtyControlsHtml}
+        </div>
+      `;
+    }).join('');
+  }
+
+  function getExportRows() {
+    const currentStartTime = document.getElementById('surveyTime').value;
+    const currentEndTime = document.getElementById('endTime').value;
+    const headers = ['調查日期','記錄人','開始記錄時間','結束記錄時間','天氣','氣溫(°C)','相對濕度(%)','樣區編號','蛙種名稱','數量','記錄方式','型態','行為狀態','共域物種(非蛙類)','備註'];
+    const rows = records.map(r => [
+      r.date,
+      r.recorder || '',
+      currentStartTime || r.startTime || '',
+      currentEndTime || r.endTime || '',
+      r.weather,
+      r.temp,
+      r.humidity,
+      r.zone,
+      r.species || '',
+      r.count,
+      r.method,
+      r.stage,
+      r.behavior,
+      r.sympatric || '',
+      r.notes
+    ]);
+    return { headers, rows };
+  }
+
+  function exportCSV() {
+    if (records.length === 0) {
+      alert('目前沒有紀錄可匯出！');
+      return;
+    }
+    const { headers, rows } = getExportRows();
+    const csvRows = rows.map(row => row.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
+    const csvContent = '\uFEFF' + [headers.join(','), ...csvRows].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const dateStr = document.getElementById('surveyDate').value || 'export';
+    a.href = url;
+    a.download = `台北植物園青蛙調查_${dateStr}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('CSV 檔案已匯出');
+  }
+
+  function copyTSV() {
+    if (records.length === 0) {
+      alert('目前沒有紀錄可複製！');
+      return;
+    }
+    const { headers, rows } = getExportRows();
+    const tsvRows = rows.map(row => row.map(v => String(v ?? '').replace(/\t|\n/g, ' ')).join('\t'));
+    const tsv = [headers.join('\t'), ...tsvRows].join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(tsv).then(() => {
+        showToast('已複製！可直接貼進 Excel / Google 試算表');
+      }).catch(() => fallbackCopy(tsv));
+    } else {
+      fallbackCopy(tsv);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast('已複製！可直接貼進表格');
+    } catch (e) {
+      alert('複製失敗，請改用「匯出 Excel (CSV)」按鈕。');
+    }
+    document.body.removeChild(ta);
+  }
+
+  function clearAll() {
+    if (records.length === 0) return;
+    if (!confirm('確定要清空所有已暫存的調查紀錄嗎？（建議先匯出 CSV 備份）')) return;
+    records = [];
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    renderRecords();
+    showToast('已清空所有紀錄');
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const n = getNowStrings();
+    document.getElementById('surveyDate').value = n.date;
+    document.getElementById('surveyTime').value = n.time;
+    bindControls();
+    try {
+      const savedEnv = JSON.parse(localStorage.getItem(ENV_KEY));
+      if (savedEnv) {
+        if (savedEnv.recorder) {
+          selectedRecorder = savedEnv.recorder;
+          document.querySelectorAll('#recorderGroup .chip').forEach(c => {
+            if (c.dataset.val === selectedRecorder) c.classList.add('active');
+          });
+        }
+        if (savedEnv.endTime) document.getElementById('endTime').value = savedEnv.endTime;
+        if (savedEnv.weather) document.getElementById('weather').value = savedEnv.weather;
+        if (savedEnv.temp) document.getElementById('temp').value = savedEnv.temp;
+        if (savedEnv.humidity) document.getElementById('humidity').value = savedEnv.humidity;
+      }
+      const savedRecs = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (Array.isArray(savedRecs)) records = savedRecs;
+    } catch (e) {}
+    renderRecords();
+  });
+</script>
+</body>
+</html>
