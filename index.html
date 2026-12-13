@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>台北植物園｜兩棲類野外調查紀錄表</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐸</text></svg>">
 <style>
   :root {
     --bg: #dfeadf;
@@ -520,7 +519,7 @@
       <div class="chip" data-val="斑腿樹蛙(外來)">斑腿樹蛙(外來)</div>
     </div>
     <div style="margin-top:6px; margin-bottom:10px;">
-      <input type="text" id="speciesInput" placeholder="點選或輸入蛙種名稱（若僅記錄共域物種可留白）">
+      <input type="text" id="speciesInput" placeholder="未列出物種可在此手動輸入">
     </div>
 
     <div class="grid-2" style="margin-bottom:10px;">
@@ -600,8 +599,8 @@
 </div>
 
 <script>
-  const STORAGE_KEY = 'tpbg_frog_survey_v20';
-  const ENV_KEY = 'tpbg_frog_env_v20';
+  const STORAGE_KEY = 'tpbg_frog_survey_v21';
+  const ENV_KEY = 'tpbg_frog_env_v21';
   let records = [];
   let selectedRecorder = '';
   let selectedZone = '';
