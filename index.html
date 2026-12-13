@@ -599,8 +599,8 @@
 </div>
 
 <script>
-  const STORAGE_KEY = 'tpbg_frog_survey_v21';
-  const ENV_KEY = 'tpbg_frog_env_v21';
+  const STORAGE_KEY = 'tpbg_frog_survey_v22';
+  const ENV_KEY = 'tpbg_frog_env_v22';
   let records = [];
   let selectedRecorder = '';
   let selectedZone = '';
@@ -971,8 +971,9 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     const dateStr = document.getElementById('surveyDate').value || 'export';
+    const recorderStr = (selectedRecorder || (records[0] && records[0].recorder) || '未填寫').replace(/[\\/:*?"<>|]/g, '');
     a.href = url;
-    a.download = `台北植物園青蛙調查_${dateStr}.csv`;
+    a.download = `${recorderStr}_${dateStr}.csv`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
